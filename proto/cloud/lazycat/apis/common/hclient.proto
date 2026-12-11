@@ -54,6 +54,7 @@ message HClient {
   string lang = 13;
   string time_zone = 14;
   optional bool is_wifi = 15;
+  string device_version = 16;
 }
 
 message HClientDevice {
