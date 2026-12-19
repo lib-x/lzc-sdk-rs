@@ -1,7 +1,7 @@
 # Vendored LazyCat Protocol Sources
 
 - Official SDK: `https://gitee.com/linakesi/lzc-sdk`
-- Official SDK commit: `f5bd0470167da6df10f5ebb396525d9a12706d7c`
+- Official SDK commit: `25dc6fdb9c069018c57c51d2c7b6b09486804227`
 - BaseOS: `https://gitee.com/linakesi/lzc-baseos-protos`
 - BaseOS commit: `a8715f13eac24edd3d307d50bde42abc6800b728`
 

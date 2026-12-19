@@ -34,6 +34,9 @@ service HalService {
   rpc SetFanConfigs(SetFanConfigsReq) returns (SetFanConfigsResp) {}
   // 获取多风扇配置
   rpc GetFanConfigs(GetFanConfigsReq) returns (GetFanConfigsResp) {}
+  // Persistent CPU fan presets; other fans retain automatic control.
+  rpc GetCpuFanMode(GetCpuFanModeReq) returns (GetCpuFanModeResp) {}
+  rpc SetCpuFanMode(SetCpuFanModeReq) returns (SetCpuFanModeResp) {}
 }
 
 service FanService {
@@ -45,6 +48,9 @@ service FanService {
   rpc SetFanConfigs(SetFanConfigsReq) returns (SetFanConfigsResp) {}
   // 获取多风扇配置
   rpc GetFanConfigs(GetFanConfigsReq) returns (GetFanConfigsResp) {}
+  // Persistent CPU fan presets; other fans retain automatic control.
+  rpc GetCpuFanMode(GetCpuFanModeReq) returns (GetCpuFanModeResp) {}
+  rpc SetCpuFanMode(SetCpuFanModeReq) returns (SetCpuFanModeResp) {}
 }
 
 enum FanType {
@@ -86,6 +92,24 @@ message FanConfig {
   uint32 percentage = 1;
   SpeedType speedType = 2;
 }
+
+enum CpuFanMode {
+  SMART = 0;
+  QUIET = 1;
+  FULL_SPEED = 2;
+}
+
+message GetCpuFanModeReq {}
+
+message GetCpuFanModeResp {
+  CpuFanMode mode = 1;
+}
+
+message SetCpuFanModeReq {
+  CpuFanMode mode = 1;
+}
+
+message SetCpuFanModeResp {}
 
 message SetFanConfigReq {
   FanConfig config = 1;
