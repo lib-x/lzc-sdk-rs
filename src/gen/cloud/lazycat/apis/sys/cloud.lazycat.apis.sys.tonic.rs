@@ -2315,6 +2315,58 @@ pub mod hal_service_client {
                 );
             self.inner.unary(req, path, codec).await
         }
+        pub async fn get_cpu_fan_mode(
+            &mut self,
+            request: impl tonic::IntoRequest<super::GetCpuFanModeReq>,
+        ) -> std::result::Result<
+            tonic::Response<super::GetCpuFanModeResp>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic_prost::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/cloud.lazycat.apis.sys.HalService/GetCpuFanMode",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(
+                    GrpcMethod::new("cloud.lazycat.apis.sys.HalService", "GetCpuFanMode"),
+                );
+            self.inner.unary(req, path, codec).await
+        }
+        pub async fn set_cpu_fan_mode(
+            &mut self,
+            request: impl tonic::IntoRequest<super::SetCpuFanModeReq>,
+        ) -> std::result::Result<
+            tonic::Response<super::SetCpuFanModeResp>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic_prost::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/cloud.lazycat.apis.sys.HalService/SetCpuFanMode",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(
+                    GrpcMethod::new("cloud.lazycat.apis.sys.HalService", "SetCpuFanMode"),
+                );
+            self.inner.unary(req, path, codec).await
+        }
     }
 }
 /// Generated server implementations.
@@ -2413,6 +2465,20 @@ pub mod hal_service_server {
             request: tonic::Request<super::GetFanConfigsReq>,
         ) -> std::result::Result<
             tonic::Response<super::GetFanConfigsResp>,
+            tonic::Status,
+        >;
+        async fn get_cpu_fan_mode(
+            &self,
+            request: tonic::Request<super::GetCpuFanModeReq>,
+        ) -> std::result::Result<
+            tonic::Response<super::GetCpuFanModeResp>,
+            tonic::Status,
+        >;
+        async fn set_cpu_fan_mode(
+            &self,
+            request: tonic::Request<super::SetCpuFanModeReq>,
+        ) -> std::result::Result<
+            tonic::Response<super::SetCpuFanModeResp>,
             tonic::Status,
         >;
     }
@@ -3061,6 +3127,96 @@ pub mod hal_service_server {
                     };
                     Box::pin(fut)
                 }
+                "/cloud.lazycat.apis.sys.HalService/GetCpuFanMode" => {
+                    #[allow(non_camel_case_types)]
+                    struct GetCpuFanModeSvc<T: HalService>(pub Arc<T>);
+                    impl<
+                        T: HalService,
+                    > tonic::server::UnaryService<super::GetCpuFanModeReq>
+                    for GetCpuFanModeSvc<T> {
+                        type Response = super::GetCpuFanModeResp;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
+                        fn call(
+                            &mut self,
+                            request: tonic::Request<super::GetCpuFanModeReq>,
+                        ) -> Self::Future {
+                            let inner = Arc::clone(&self.0);
+                            let fut = async move {
+                                <T as HalService>::get_cpu_fan_mode(&inner, request).await
+                            };
+                            Box::pin(fut)
+                        }
+                    }
+                    let accept_compression_encodings = self.accept_compression_encodings;
+                    let send_compression_encodings = self.send_compression_encodings;
+                    let max_decoding_message_size = self.max_decoding_message_size;
+                    let max_encoding_message_size = self.max_encoding_message_size;
+                    let inner = self.inner.clone();
+                    let fut = async move {
+                        let method = GetCpuFanModeSvc(inner);
+                        let codec = tonic_prost::ProstCodec::default();
+                        let mut grpc = tonic::server::Grpc::new(codec)
+                            .apply_compression_config(
+                                accept_compression_encodings,
+                                send_compression_encodings,
+                            )
+                            .apply_max_message_size_config(
+                                max_decoding_message_size,
+                                max_encoding_message_size,
+                            );
+                        let res = grpc.unary(method, req).await;
+                        Ok(res)
+                    };
+                    Box::pin(fut)
+                }
+                "/cloud.lazycat.apis.sys.HalService/SetCpuFanMode" => {
+                    #[allow(non_camel_case_types)]
+                    struct SetCpuFanModeSvc<T: HalService>(pub Arc<T>);
+                    impl<
+                        T: HalService,
+                    > tonic::server::UnaryService<super::SetCpuFanModeReq>
+                    for SetCpuFanModeSvc<T> {
+                        type Response = super::SetCpuFanModeResp;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
+                        fn call(
+                            &mut self,
+                            request: tonic::Request<super::SetCpuFanModeReq>,
+                        ) -> Self::Future {
+                            let inner = Arc::clone(&self.0);
+                            let fut = async move {
+                                <T as HalService>::set_cpu_fan_mode(&inner, request).await
+                            };
+                            Box::pin(fut)
+                        }
+                    }
+                    let accept_compression_encodings = self.accept_compression_encodings;
+                    let send_compression_encodings = self.send_compression_encodings;
+                    let max_decoding_message_size = self.max_decoding_message_size;
+                    let max_encoding_message_size = self.max_encoding_message_size;
+                    let inner = self.inner.clone();
+                    let fut = async move {
+                        let method = SetCpuFanModeSvc(inner);
+                        let codec = tonic_prost::ProstCodec::default();
+                        let mut grpc = tonic::server::Grpc::new(codec)
+                            .apply_compression_config(
+                                accept_compression_encodings,
+                                send_compression_encodings,
+                            )
+                            .apply_max_message_size_config(
+                                max_decoding_message_size,
+                                max_encoding_message_size,
+                            );
+                        let res = grpc.unary(method, req).await;
+                        Ok(res)
+                    };
+                    Box::pin(fut)
+                }
                 _ => {
                     Box::pin(async move {
                         let mut response = http::Response::new(
@@ -3285,6 +3441,58 @@ pub mod fan_service_client {
                 );
             self.inner.unary(req, path, codec).await
         }
+        pub async fn get_cpu_fan_mode(
+            &mut self,
+            request: impl tonic::IntoRequest<super::GetCpuFanModeReq>,
+        ) -> std::result::Result<
+            tonic::Response<super::GetCpuFanModeResp>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic_prost::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/cloud.lazycat.apis.sys.FanService/GetCpuFanMode",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(
+                    GrpcMethod::new("cloud.lazycat.apis.sys.FanService", "GetCpuFanMode"),
+                );
+            self.inner.unary(req, path, codec).await
+        }
+        pub async fn set_cpu_fan_mode(
+            &mut self,
+            request: impl tonic::IntoRequest<super::SetCpuFanModeReq>,
+        ) -> std::result::Result<
+            tonic::Response<super::SetCpuFanModeResp>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic_prost::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/cloud.lazycat.apis.sys.FanService/SetCpuFanMode",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(
+                    GrpcMethod::new("cloud.lazycat.apis.sys.FanService", "SetCpuFanMode"),
+                );
+            self.inner.unary(req, path, codec).await
+        }
     }
 }
 /// Generated server implementations.
@@ -3326,6 +3534,20 @@ pub mod fan_service_server {
             request: tonic::Request<super::GetFanConfigsReq>,
         ) -> std::result::Result<
             tonic::Response<super::GetFanConfigsResp>,
+            tonic::Status,
+        >;
+        async fn get_cpu_fan_mode(
+            &self,
+            request: tonic::Request<super::GetCpuFanModeReq>,
+        ) -> std::result::Result<
+            tonic::Response<super::GetCpuFanModeResp>,
+            tonic::Status,
+        >;
+        async fn set_cpu_fan_mode(
+            &self,
+            request: tonic::Request<super::SetCpuFanModeReq>,
+        ) -> std::result::Result<
+            tonic::Response<super::SetCpuFanModeResp>,
             tonic::Status,
         >;
     }
@@ -3570,6 +3792,96 @@ pub mod fan_service_server {
                     let inner = self.inner.clone();
                     let fut = async move {
                         let method = GetFanConfigsSvc(inner);
+                        let codec = tonic_prost::ProstCodec::default();
+                        let mut grpc = tonic::server::Grpc::new(codec)
+                            .apply_compression_config(
+                                accept_compression_encodings,
+                                send_compression_encodings,
+                            )
+                            .apply_max_message_size_config(
+                                max_decoding_message_size,
+                                max_encoding_message_size,
+                            );
+                        let res = grpc.unary(method, req).await;
+                        Ok(res)
+                    };
+                    Box::pin(fut)
+                }
+                "/cloud.lazycat.apis.sys.FanService/GetCpuFanMode" => {
+                    #[allow(non_camel_case_types)]
+                    struct GetCpuFanModeSvc<T: FanService>(pub Arc<T>);
+                    impl<
+                        T: FanService,
+                    > tonic::server::UnaryService<super::GetCpuFanModeReq>
+                    for GetCpuFanModeSvc<T> {
+                        type Response = super::GetCpuFanModeResp;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
+                        fn call(
+                            &mut self,
+                            request: tonic::Request<super::GetCpuFanModeReq>,
+                        ) -> Self::Future {
+                            let inner = Arc::clone(&self.0);
+                            let fut = async move {
+                                <T as FanService>::get_cpu_fan_mode(&inner, request).await
+                            };
+                            Box::pin(fut)
+                        }
+                    }
+                    let accept_compression_encodings = self.accept_compression_encodings;
+                    let send_compression_encodings = self.send_compression_encodings;
+                    let max_decoding_message_size = self.max_decoding_message_size;
+                    let max_encoding_message_size = self.max_encoding_message_size;
+                    let inner = self.inner.clone();
+                    let fut = async move {
+                        let method = GetCpuFanModeSvc(inner);
+                        let codec = tonic_prost::ProstCodec::default();
+                        let mut grpc = tonic::server::Grpc::new(codec)
+                            .apply_compression_config(
+                                accept_compression_encodings,
+                                send_compression_encodings,
+                            )
+                            .apply_max_message_size_config(
+                                max_decoding_message_size,
+                                max_encoding_message_size,
+                            );
+                        let res = grpc.unary(method, req).await;
+                        Ok(res)
+                    };
+                    Box::pin(fut)
+                }
+                "/cloud.lazycat.apis.sys.FanService/SetCpuFanMode" => {
+                    #[allow(non_camel_case_types)]
+                    struct SetCpuFanModeSvc<T: FanService>(pub Arc<T>);
+                    impl<
+                        T: FanService,
+                    > tonic::server::UnaryService<super::SetCpuFanModeReq>
+                    for SetCpuFanModeSvc<T> {
+                        type Response = super::SetCpuFanModeResp;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
+                        fn call(
+                            &mut self,
+                            request: tonic::Request<super::SetCpuFanModeReq>,
+                        ) -> Self::Future {
+                            let inner = Arc::clone(&self.0);
+                            let fut = async move {
+                                <T as FanService>::set_cpu_fan_mode(&inner, request).await
+                            };
+                            Box::pin(fut)
+                        }
+                    }
+                    let accept_compression_encodings = self.accept_compression_encodings;
+                    let send_compression_encodings = self.send_compression_encodings;
+                    let max_decoding_message_size = self.max_decoding_message_size;
+                    let max_encoding_message_size = self.max_encoding_message_size;
+                    let inner = self.inner.clone();
+                    let fut = async move {
+                        let method = SetCpuFanModeSvc(inner);
                         let codec = tonic_prost::ProstCodec::default();
                         let mut grpc = tonic::server::Grpc::new(codec)
                             .apply_compression_config(
@@ -7554,6 +7866,58 @@ pub mod package_manager_client {
                 );
             self.inner.unary(req, path, codec).await
         }
+        pub async fn get_app_name(
+            &mut self,
+            request: impl tonic::IntoRequest<super::GetAppNameRequest>,
+        ) -> std::result::Result<tonic::Response<super::AppNameInfo>, tonic::Status> {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic_prost::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/cloud.lazycat.apis.sys.PackageManager/GetAppName",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(
+                    GrpcMethod::new(
+                        "cloud.lazycat.apis.sys.PackageManager",
+                        "GetAppName",
+                    ),
+                );
+            self.inner.unary(req, path, codec).await
+        }
+        pub async fn set_app_alias(
+            &mut self,
+            request: impl tonic::IntoRequest<super::SetAppAliasRequest>,
+        ) -> std::result::Result<tonic::Response<super::AppNameInfo>, tonic::Status> {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic_prost::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/cloud.lazycat.apis.sys.PackageManager/SetAppAlias",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(
+                    GrpcMethod::new(
+                        "cloud.lazycat.apis.sys.PackageManager",
+                        "SetAppAlias",
+                    ),
+                );
+            self.inner.unary(req, path, codec).await
+        }
         pub async fn query_pending_task(
             &mut self,
             request: impl tonic::IntoRequest<super::QueryPendingTaskRequest>,
@@ -7998,6 +8362,14 @@ pub mod package_manager_server {
             tonic::Response<super::QueryApplicationResponse>,
             tonic::Status,
         >;
+        async fn get_app_name(
+            &self,
+            request: tonic::Request<super::GetAppNameRequest>,
+        ) -> std::result::Result<tonic::Response<super::AppNameInfo>, tonic::Status>;
+        async fn set_app_alias(
+            &self,
+            request: tonic::Request<super::SetAppAliasRequest>,
+        ) -> std::result::Result<tonic::Response<super::AppNameInfo>, tonic::Status>;
         async fn query_pending_task(
             &self,
             request: tonic::Request<super::QueryPendingTaskRequest>,
@@ -8518,6 +8890,96 @@ pub mod package_manager_server {
                     let inner = self.inner.clone();
                     let fut = async move {
                         let method = QueryApplicationSvc(inner);
+                        let codec = tonic_prost::ProstCodec::default();
+                        let mut grpc = tonic::server::Grpc::new(codec)
+                            .apply_compression_config(
+                                accept_compression_encodings,
+                                send_compression_encodings,
+                            )
+                            .apply_max_message_size_config(
+                                max_decoding_message_size,
+                                max_encoding_message_size,
+                            );
+                        let res = grpc.unary(method, req).await;
+                        Ok(res)
+                    };
+                    Box::pin(fut)
+                }
+                "/cloud.lazycat.apis.sys.PackageManager/GetAppName" => {
+                    #[allow(non_camel_case_types)]
+                    struct GetAppNameSvc<T: PackageManager>(pub Arc<T>);
+                    impl<
+                        T: PackageManager,
+                    > tonic::server::UnaryService<super::GetAppNameRequest>
+                    for GetAppNameSvc<T> {
+                        type Response = super::AppNameInfo;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
+                        fn call(
+                            &mut self,
+                            request: tonic::Request<super::GetAppNameRequest>,
+                        ) -> Self::Future {
+                            let inner = Arc::clone(&self.0);
+                            let fut = async move {
+                                <T as PackageManager>::get_app_name(&inner, request).await
+                            };
+                            Box::pin(fut)
+                        }
+                    }
+                    let accept_compression_encodings = self.accept_compression_encodings;
+                    let send_compression_encodings = self.send_compression_encodings;
+                    let max_decoding_message_size = self.max_decoding_message_size;
+                    let max_encoding_message_size = self.max_encoding_message_size;
+                    let inner = self.inner.clone();
+                    let fut = async move {
+                        let method = GetAppNameSvc(inner);
+                        let codec = tonic_prost::ProstCodec::default();
+                        let mut grpc = tonic::server::Grpc::new(codec)
+                            .apply_compression_config(
+                                accept_compression_encodings,
+                                send_compression_encodings,
+                            )
+                            .apply_max_message_size_config(
+                                max_decoding_message_size,
+                                max_encoding_message_size,
+                            );
+                        let res = grpc.unary(method, req).await;
+                        Ok(res)
+                    };
+                    Box::pin(fut)
+                }
+                "/cloud.lazycat.apis.sys.PackageManager/SetAppAlias" => {
+                    #[allow(non_camel_case_types)]
+                    struct SetAppAliasSvc<T: PackageManager>(pub Arc<T>);
+                    impl<
+                        T: PackageManager,
+                    > tonic::server::UnaryService<super::SetAppAliasRequest>
+                    for SetAppAliasSvc<T> {
+                        type Response = super::AppNameInfo;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
+                        fn call(
+                            &mut self,
+                            request: tonic::Request<super::SetAppAliasRequest>,
+                        ) -> Self::Future {
+                            let inner = Arc::clone(&self.0);
+                            let fut = async move {
+                                <T as PackageManager>::set_app_alias(&inner, request).await
+                            };
+                            Box::pin(fut)
+                        }
+                    }
+                    let accept_compression_encodings = self.accept_compression_encodings;
+                    let send_compression_encodings = self.send_compression_encodings;
+                    let max_decoding_message_size = self.max_decoding_message_size;
+                    let max_encoding_message_size = self.max_encoding_message_size;
+                    let inner = self.inner.clone();
+                    let fut = async move {
+                        let method = SetAppAliasSvc(inner);
                         let codec = tonic_prost::ProstCodec::default();
                         let mut grpc = tonic::server::Grpc::new(codec)
                             .apply_compression_config(

@@ -45,6 +45,11 @@ service PackageManager {
   // 查询用户安装的特定应用的详情
   rpc QueryApplication(QueryApplicationRequest) returns (QueryApplicationResponse) {}
 
+  // Query the installed application name using the request language.
+  rpc GetAppName(GetAppNameRequest) returns (AppNameInfo) {}
+  // Administrator only. An empty alias restores the package name.
+  rpc SetAppAlias(SetAppAliasRequest) returns (AppNameInfo) {}
+
   // 获取应用下载进度, 安装进度等
   rpc QueryPendingTask(QueryPendingTaskRequest) returns (QueryPendingTaskResponse) {}
   rpc CancelPendingTask(CancelPendingTaskRequest) returns (CancelPendingTaskResponse) {}
@@ -181,6 +186,8 @@ enum InstanceStatus {
 }
 
 message AppInfo {
+  // Localized package name before applying the administrator alias.
+  optional string original_title = 21;
   string appid = 1;
 
   // 应用当前的安装状态
@@ -191,6 +198,7 @@ message AppInfo {
 
   optional string version = 3;
 
+  // Display name: administrator alias, or the localized package name.
   optional string title = 4;
 
   optional string description = 5;
@@ -500,4 +508,20 @@ message StopProgress {
   optional uint32 progress = 1;
   optional string message = 2;
   optional string error = 3;
+}
+
+message GetAppNameRequest {
+  string appid = 1;
+}
+
+message SetAppAliasRequest {
+  string appid = 1;
+  string alias = 2;
+}
+
+message AppNameInfo {
+  string appid = 1;
+  string title = 2;
+  string original_title = 3;
+  string alias = 4;
 }
